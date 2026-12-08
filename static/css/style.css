@@ -1023,6 +1023,23 @@ body {
   color: white;
 }
 
+/* 列表裡的小按鈕（講壇「治言齋學堂」的「報名」） */
+.content-section .btn-signup {
+  margin-left: 12px;
+  padding: 1px 16px;
+  font-size: 15px;
+  line-height: 1.7;
+  border-radius: 6px;
+  border-bottom: none;
+  color: white;
+  vertical-align: 1px;
+}
+
+.content-section .btn-signup:hover {
+  color: white;
+  border-bottom: none;
+}
+
 /* ===================================
    聯絡我
    =================================== */
