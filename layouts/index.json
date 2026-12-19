@@ -2,6 +2,7 @@
   站內搜尋的索引（/index.json），由 /search/ 的 JavaScript 讀取。
   entries：一條一檔的 section（書目、講壇、網站、相關連結）的每一條（不含網頁，只有列表資料），欄位與列表頁相同。
   pages  ：其餘有文字內容的頁面（最新動態、簡介、寫真館、課程講義……），存純文字給關鍵字比對用。
+            治言齋學堂一課一筆，連到該課的錨點。
 */ -}}
 {{- $sections := slice "bio" "book" "colloquium" "commentary" "essay" "history" "lecture" "links" "media" "paper" "plan" "preface" "sites" "translate" "write" -}}
 {{- $entries := slice -}}
@@ -30,6 +31,17 @@
 {{- range site.Sections -}}
   {{- if and (not (in $sections .Section)) (ne .Section "news") -}}
     {{- $pages = $pages | append (dict "title" .Title "url" .RelPermalink "text" (.Plain | replaceRE `\s+` " ")) -}}
+  {{- end -}}
+{{- end -}}
+{{- with site.GetPage "academy" -}}
+  {{- $url := .RelPermalink -}}
+  {{- range sort .RegularPages "Params.date_text" "desc" -}}
+    {{- $text := .Plain -}}
+    {{- range .Params.videos }}{{ $text = printf "%s %s" $text .title }}{{ end -}}
+    {{- $pages = $pages | append (dict
+          "title" (printf "治言齋學堂 %s %s %s" .Params.date_text (.Params.session | default "") .Title | replaceRE `\s+` " ")
+          "url" (printf "%s#%s" $url (replace .Params.date_text "/" "-"))
+          "text" ($text | replaceRE `\s+` " ")) -}}
   {{- end -}}
 {{- end -}}
 {{- dict "entries" $entries "pages" $pages | jsonify -}}

@@ -46,9 +46,11 @@ main:
       - { name: 評論, url: /commentary/ }
   - name: 講壇
     en: Talks
-    url: /lecture/
-    sub: cats
-    also: [/podcast/]
+    url: /academy/
+    children:
+      - { name: 治言齋學堂, url: /academy/ }
+      - { name: 演講紀錄, url: /lecture/ }
+      - { name: 臺語學開講, url: /podcast/ }
   - name: 網站
     en: Websites
     url: /sites/

@@ -363,9 +363,48 @@ collections:
       - {label: "原始碼（進階，通常留空）", name: "html", widget: "text", required: false, hint: "填了就整條照這段輸出，上面欄位會被忽略。"}
       # 排序用；hidden 欄位不可以有 label（官方 JSON schema 不收），後台也不會顯示
       - {name: "weight", widget: "hidden", default: 0}
+  # 「治言齋學堂」頁（/academy/）：一課一個檔，網頁依上課日期自動由新到舊排，不必手動排序。
+  # 版面在 layouts/academy/list.html。
+  - name: "academy"
+    label: "治言齋學堂"
+    label_singular: "一課"
+    folder: "content/academy"
+    create: true
+    slug: "{{fields.date_text}}-{{slug}}"
+    summary: "{{date_text}}　{{session}}　{{title}}"
+    sortable_fields:
+      fields: ["date_text", "title"]
+      default: {field: "date_text", direction: "descending"}
+    media_folder: "/static/images/academy"
+    public_folder: "/images/academy"
+    index_file:
+      fields:
+        - {label: "標題", name: "title", widget: "string"}
+        - {label: "更新日期", name: "date", widget: "datetime", format: "YYYY-MM-DD", time_format: false}
+        - {label: "頁面說明（給搜尋引擎看，可不改）", name: "description", widget: "text", required: false}
+        - {label: "上課時間與方式", name: "intro", widget: "text", required: false}
+        - {label: "報名表單的網址", name: "signup", widget: "string", required: false, hint: "留空就不會出現「報名」按鈕"}
+        - {label: "開班公告的網址", name: "notice", widget: "string", required: false}
+    fields:
+      - {label: "上課日期", name: "date_text", widget: "string", pattern: ['^\d{4}/\d{2}/\d{2}$', "請照 2026/09/13 這樣寫"], hint: "例：2026/09/13（月、日都寫兩位數）"}
+      - {label: "第幾回", name: "session", widget: "string", required: false, hint: "例：第二回。沒有編號就留空"}
+      - {label: "題目", name: "title", widget: "string"}
+      - {label: "上課內容", name: "body", widget: "markdown", required: false, hint: "還沒整理好可以先留空，網頁上就不會顯示"}
+      - label: "影片"
+        label_singular: "一支影片"
+        name: "videos"
+        widget: "list"
+        required: false
+        summary: "{{kind}}　{{title}}"
+        hint: "一支影片一筆；全程錄影會自動排在精彩片段後面"
+        fields:
+          - {label: "種類", name: "kind", widget: "select", options: ["精彩片段", "上課全程錄影"], default: "精彩片段"}
+          - {label: "影片標題", name: "title", widget: "string", required: false, hint: "留空就寫種類的名稱"}
+          - {label: "影片網址", name: "link", widget: "string", hint: "YouTube 的網址會自動帶封面圖"}
+          - {label: "封面圖", name: "image", widget: "image", required: false, hint: "YouTube 不必放。臉書等其他影片可以放一張橫的圖（寬 800、高 450）"}
   - name: "lecture"
-    label: "講壇"
-    label_singular: "一筆影片、Podcast 或演講"
+    label: "演講紀錄"
+    label_singular: "一筆演講或影片"
     folder: "content/lecture"
     create: true
     slug: "{{fields.date_text}}-{{slug}}"
@@ -383,7 +422,7 @@ collections:
         - {label: "頁面說明（給搜尋引擎看，可不改）", name: "description", widget: "text", required: false}
         - {label: "舊網址（轉址用，不要動）", name: "aliases", widget: "list", required: false}
     fields:
-      - {label: "分類", name: "category", widget: "string", required: false, hint: "目前依序：臺語學開講、治言齋學堂、論文精進諮詢會、演講紀錄。同一個分類的條目要排在一起（用列表的排序功能拖），分類名會變成小標題"}
+      - {label: "分類", name: "category", widget: "string", required: false, hint: "目前依序：論文精進諮詢會、演講紀錄。治言齋學堂的影片請加在「治言齋學堂」。同一個分類的條目要排在一起（用列表的排序功能拖），分類名會變成小標題"}
       - {label: "年份／日期", name: "date_text", widget: "string", required: false, hint: "例：2019 或 1993/06"}
       - {label: "標題", name: "title", widget: "string"}
       - {label: "連結（外部網址）", name: "link", widget: "string", required: false, hint: "填了就用這個，底下的檔案會被忽略"}

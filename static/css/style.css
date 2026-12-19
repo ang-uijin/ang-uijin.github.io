@@ -1023,7 +1023,7 @@ body {
   color: white;
 }
 
-/* 列表裡的小按鈕（講壇「治言齋學堂」的「報名」） */
+/* 文字旁邊的小按鈕（「治言齋學堂」的「報名」） */
 .content-section .btn-signup {
   margin-left: 12px;
   padding: 1px 16px;
@@ -1900,6 +1900,84 @@ body {
 
 .sites-pending .sites-title {
   color: var(--color-text-secondary);
+}
+
+/* 「治言齋學堂」頁：一課一段，影片格子沿用「網站」頁的樣子 */
+.content-section .academy-intro {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.academy-intro a:not(.btn) {
+  margin-left: 0.8em;
+}
+
+.academy-date,
+.academy-session {
+  margin-right: 0.9em;
+}
+
+.academy-date {
+  font-variant-numeric: tabular-nums;
+}
+
+.academy-text {
+  margin-bottom: 26px;
+}
+
+.content-section .academy-videos {
+  margin-left: 0;
+  padding-left: 0;
+}
+
+.academy-videos {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px 24px;
+}
+
+.academy-videos .sites-shot {
+  position: relative;
+  aspect-ratio: 16 / 9;
+}
+
+.academy-videos .sites-shot::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(43, 33, 24, 0.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M13.5 10.5v13l10.5-6.5z' fill='%23fff'/%3E%3C/svg%3E");
+}
+
+.content-section .academy-videos .sites-shot img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.academy-videos .sites-blank {
+  height: 100%;
+  aspect-ratio: auto;
+  font-size: 17px;
+}
+
+.academy-videos .sites-title {
+  font-size: 17px;
+  line-height: 1.5;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 1000px) {
+  .academy-videos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .academy-videos {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* 頁尾的「總目錄」連結 */

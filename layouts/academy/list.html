@@ -1,0 +1,59 @@
+{{ define "main" }}
+{{/*
+  「治言齋學堂」頁：content/academy/ 一課一個檔，依上課日期由新到舊排。
+  每一課：日期、回次與題目（小標題，錨點是日期 #2026-09-13）、上課內容（檔案內文）、
+  影片格子（videos：kind 精彩片段／上課全程錄影、title、link、image）。全程錄影排在片段後面。
+  格子的圖：有 image 用 image；YouTube 連結自動用它的封面；其他連結沒有圖，格子裡寫「影片」。
+  沒有填的部分不顯示。頁首的說明、報名表單、開班公告寫在 _index.md（intro、signup、notice）。
+*/}}
+{{ partial "section-nav.html" . }}
+{{ $lessons := sort .RegularPages "Params.date_text" "desc" }}
+<main class="main-content">
+  <article class="content-section academy-page">
+    <h1>{{ .Title }}</h1>
+    <p class="academy-intro">
+      {{ .Params.intro }}
+      {{ with .Params.notice }}<a href="{{ . }}" target="_blank" rel="noopener">開班公告</a>{{ end }}
+      {{ with .Params.signup }}<a class="btn btn-signup" href="{{ . }}" target="_blank" rel="noopener">報名</a>{{ end }}
+    </p>
+    {{ .Content }}
+    {{ if gt (len $lessons) 1 }}
+    <nav class="cat-toc" aria-label="各課">
+      <ul>
+        {{ range $lessons }}
+        <li><a href="#{{ replace .Params.date_text "/" "-" }}">{{ strings.TrimPrefix (printf "%d/" now.Year) .Params.date_text }}{{ with .Params.session }}<span class="cat-toc-n">{{ . }}</span>{{ end }}</a></li>
+        {{ end }}
+      </ul>
+    </nav>
+    {{ end }}
+    {{ range $lessons }}
+    <section class="sites-group">
+      <h2 id="{{ replace .Params.date_text "/" "-" }}"><span class="academy-date">{{ .Params.date_text }}</span>{{ with .Params.session }}<span class="academy-session">{{ . }}</span>{{ end }}{{ .Title }}</h2>
+      {{ with .Content }}<div class="academy-text">{{ . }}</div>{{ end }}
+      {{ $videos := slice }}
+      {{ range .Params.videos }}{{ if ne .kind "上課全程錄影" }}{{ $videos = $videos | append . }}{{ end }}{{ end }}
+      {{ range .Params.videos }}{{ if eq .kind "上課全程錄影" }}{{ $videos = $videos | append . }}{{ end }}{{ end }}
+      {{ with $videos }}
+      <ul class="sites-grid academy-videos">
+        {{ range . }}
+        {{ $img := .image }}
+        {{ if not $img }}
+          {{ with findRESubmatch `(?:[?&]v=|youtu\.be/|/shorts/|/live/|/embed/)([\w-]{11})` .link 1 }}
+            {{ $img = printf "https://i.ytimg.com/vi/%s/hqdefault.jpg" (index (index . 0) 1) }}
+          {{ end }}
+        {{ end }}
+        <li>
+          <a href="{{ .link }}" target="_blank" rel="noopener">
+            <span class="sites-shot">{{ if $img }}<img src="{{ $img }}" alt="" loading="lazy">{{ else }}<span class="sites-blank">{{ if in .link "facebook.com" }}臉書影片{{ else }}影片{{ end }}</span>{{ end }}</span>
+            <span class="sites-title">{{ .title | default .kind }}</span>
+            <span class="sites-meta">{{ .kind }}</span>
+          </a>
+        </li>
+        {{ end }}
+      </ul>
+      {{ end }}
+    </section>
+    {{ end }}
+  </article>
+</main>
+{{ end }}
