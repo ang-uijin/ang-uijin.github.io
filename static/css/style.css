@@ -1931,7 +1931,7 @@ body {
 }
 
 .academy-videos {
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 30px 24px;
 }
 
@@ -1968,7 +1968,107 @@ body {
   letter-spacing: 0.5px;
 }
 
-@media (max-width: 1000px) {
+/* 各課目錄。窄螢幕：一列，左右滑動，課再多也只佔一列的高度 */
+.content-section .academy-toc {
+  margin-bottom: var(--spacing-xl);
+  overflow-x: auto;
+}
+
+.academy-lessons .sites-group:first-child {
+  margin-top: 0;
+}
+
+.content-section .academy-toc ul {
+  display: flex;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 8px;
+}
+
+.content-section .academy-toc li {
+  flex: none;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.content-section .academy-toc a {
+  display: block;
+  padding: 8px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-bg-card);
+  color: var(--color-text-secondary);
+}
+
+.content-section .academy-toc a:hover {
+  border-color: var(--color-accent-hover);
+  color: var(--color-accent-active);
+}
+
+.academy-toc-when {
+  display: flex;
+  gap: 0.7em;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.academy-toc-title {
+  display: block;
+  max-width: 14em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-serif);
+  font-size: 16px;
+}
+
+/* 寬螢幕：目錄在右欄，停在頂端選單下面；比畫面長就在欄內捲動 */
+@media (min-width: 901px) {
+  .academy-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px;
+    column-gap: 48px;
+    align-items: start;
+  }
+
+  .academy-lessons {
+    grid-area: 1 / 1;
+  }
+
+  .content-section .academy-toc {
+    grid-area: 1 / 2;
+    position: sticky;
+    top: 136px;
+    max-height: calc(100vh - 160px);
+    margin: 0;
+    overflow: hidden auto;
+    border-left: 1px solid var(--color-border);
+  }
+
+  .content-section .academy-toc ul {
+    display: block;
+    padding: 0;
+  }
+
+  .content-section .academy-toc a {
+    padding: 9px 8px 9px 18px;
+    border: none;
+    border-radius: 0;
+    background: none;
+  }
+
+  .content-section .academy-toc a:hover {
+    background: rgba(114, 47, 55, 0.04);
+  }
+
+  .academy-toc-title {
+    max-width: none;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 1200px) {
   .academy-videos {
     grid-template-columns: repeat(2, 1fr);
   }
