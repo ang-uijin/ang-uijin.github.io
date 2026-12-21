@@ -1,10 +1,11 @@
 {{ define "main" }}
 {{/*
   「治言齋學堂」頁：content/academy/ 一課一個檔，依上課日期由新到舊排。
+  回次不用填，由 partials/academy-session.html 照上課日期算。
   每一課：日期、回次與題目（小標題，錨點是日期 #2026-09-13）、上課內容（檔案內文）、
   影片格子（videos：kind 精彩片段／上課全程錄影、title、link、image）。全程錄影排在片段後面。
   格子的圖：有 image 用 image；YouTube 連結自動用它的封面；其他連結沒有圖，格子裡寫「影片」。
-  沒有填的部分不顯示。頁首的說明、報名表單、開班公告寫在 _index.md（intro、signup、notice）。
+  沒有填的部分不顯示；內文與影片都還沒有的課寫「內容整理中」。頁首的說明、報名表單、開班公告寫在 _index.md（intro、signup、notice）。
   各課目錄（.academy-toc）：寬螢幕在右邊、捲動時留在畫面上；窄螢幕在各課上方排成一列，左右滑動。
 */}}
 {{ partial "section-nav.html" . }}
@@ -23,7 +24,7 @@
       <nav class="academy-toc" aria-label="各課目錄">
         <ul>
           {{ range $lessons }}
-          <li><a href="#{{ replace .Params.date_text "/" "-" }}"><span class="academy-toc-when">{{ with .Params.session }}<span>{{ . }}</span>{{ end }}<span>{{ .Params.date_text }}</span></span><span class="academy-toc-title">{{ .Title }}</span></a></li>
+          <li><a href="#{{ replace .Params.date_text "/" "-" }}"><span class="academy-toc-when">{{ with partial "academy-session.html" . }}<span>{{ . }}</span>{{ end }}<span>{{ .Params.date_text }}</span></span>{{ with .Title }}<span class="academy-toc-title">{{ . }}</span>{{ end }}</a></li>
           {{ end }}
         </ul>
       </nav>
@@ -31,8 +32,9 @@
       <div class="academy-lessons">
         {{ range $lessons }}
         <section class="sites-group">
-          <h2 id="{{ replace .Params.date_text "/" "-" }}"><span class="academy-date">{{ .Params.date_text }}</span>{{ with .Params.session }}<span class="academy-session">{{ . }}</span>{{ end }}{{ .Title }}</h2>
+          <h2 id="{{ replace .Params.date_text "/" "-" }}"><span class="academy-date">{{ .Params.date_text }}</span>{{ with partial "academy-session.html" . }}<span class="academy-session">{{ . }}</span>{{ end }}{{ .Title }}</h2>
           {{ with .Content }}<div class="academy-text">{{ . }}</div>{{ end }}
+          {{ if not (or .Content .Params.videos) }}<p class="academy-pending">內容整理中</p>{{ end }}
           {{ $videos := slice }}
           {{ range .Params.videos }}{{ if ne .kind "上課全程錄影" }}{{ $videos = $videos | append . }}{{ end }}{{ end }}
           {{ range .Params.videos }}{{ if eq .kind "上課全程錄影" }}{{ $videos = $videos | append . }}{{ end }}{{ end }}

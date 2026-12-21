@@ -363,7 +363,7 @@ collections:
       - {label: "原始碼（進階，通常留空）", name: "html", widget: "text", required: false, hint: "填了就整條照這段輸出，上面欄位會被忽略。"}
       # 排序用；hidden 欄位不可以有 label（官方 JSON schema 不收），後台也不會顯示
       - {name: "weight", widget: "hidden", default: 0}
-  # 「治言齋學堂」頁（/academy/）：一課一個檔，網頁依上課日期自動由新到舊排，不必手動排序。
+  # 「治言齋學堂」頁（/academy/）：一課一個檔，網頁依上課日期自動由新到舊排，不必手動排序；第幾回也由網頁照日期算。
   # 版面在 layouts/academy/list.html。
   - name: "academy"
     label: "治言齋學堂"
@@ -371,7 +371,7 @@ collections:
     folder: "content/academy"
     create: true
     slug: "{{fields.date_text}}-{{slug}}"
-    summary: "{{date_text}}　{{session}}　{{title}}"
+    summary: "{{date_text}}　{{title}}"
     sortable_fields:
       fields: ["date_text", "title"]
       default: {field: "date_text", direction: "descending"}
@@ -385,10 +385,10 @@ collections:
         - {label: "上課時間與方式", name: "intro", widget: "text", required: false}
         - {label: "報名表單的網址", name: "signup", widget: "string", required: false, hint: "留空就不會出現「報名」按鈕"}
         - {label: "開班公告的網址", name: "notice", widget: "string", required: false}
+        - {label: "從哪一天算第一回", name: "start", widget: "string", required: false, pattern: ['^\d{4}/\d{2}/\d{2}$', "請照 2026/08/30 這樣寫"], hint: "例：2026/08/30。這天以前的課不編號"}
     fields:
-      - {label: "上課日期", name: "date_text", widget: "string", pattern: ['^\d{4}/\d{2}/\d{2}$', "請照 2026/09/13 這樣寫"], hint: "例：2026/09/13（月、日都寫兩位數）"}
-      - {label: "第幾回", name: "session", widget: "string", required: false, hint: "例：第二回。沒有編號就留空"}
-      - {label: "題目", name: "title", widget: "string"}
+      - {label: "上課日期", name: "date_text", widget: "string", pattern: ['^\d{4}/\d{2}/\d{2}$', "請照 2026/09/13 這樣寫"], hint: "例：2026/09/13（月、日都寫兩位數）。第幾回網頁會照日期自己算，每一次上課都加一課，號碼才會對"}
+      - {label: "題目", name: "title", widget: "string", required: false, hint: "還不知道題目可以先留空"}
       - {label: "上課內容", name: "body", widget: "markdown", required: false, hint: "還沒整理好可以先留空，網頁上就不會顯示"}
       - label: "影片"
         label_singular: "一支影片"

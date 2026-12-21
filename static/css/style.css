@@ -1925,6 +1925,11 @@ body {
   margin-bottom: 26px;
 }
 
+.content-section .academy-pending {
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+
 .content-section .academy-videos {
   margin-left: 0;
   padding-left: 0;

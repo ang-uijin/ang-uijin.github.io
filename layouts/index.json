@@ -39,7 +39,7 @@
     {{- $text := .Plain -}}
     {{- range .Params.videos }}{{ $text = printf "%s %s" $text .title }}{{ end -}}
     {{- $pages = $pages | append (dict
-          "title" (printf "治言齋學堂 %s %s %s" .Params.date_text (.Params.session | default "") .Title | replaceRE `\s+` " ")
+          "title" (printf "治言齋學堂 %s %s %s" .Params.date_text (partial "academy-session.html" .) .Title | replaceRE `\s+` " " | strings.TrimSpace)
           "url" (printf "%s#%s" $url (replace .Params.date_text "/" "-"))
           "text" ($text | replaceRE `\s+` " ")) -}}
   {{- end -}}
