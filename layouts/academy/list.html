@@ -7,6 +7,7 @@
   格子的圖：有 image 用 image；YouTube 連結自動用它的封面；其他連結沒有圖，格子裡寫「影片」。
   沒有填的部分不顯示；內文與影片都還沒有的課寫「內容整理中」。頁首的說明、報名表單、開班公告寫在 _index.md（intro、signup、notice）。
   各課目錄（.academy-toc）：寬螢幕在右邊、捲動時留在畫面上；窄螢幕在各課上方排成一列，左右滑動。
+  目錄包在 <details> 裡，點「各課目錄」可以收起、打開；預設打開。
 */}}
 {{ partial "section-nav.html" . }}
 {{ $lessons := sort .RegularPages "Params.date_text" "desc" }}
@@ -22,11 +23,14 @@
     <div class="academy-layout">
       {{ if gt (len $lessons) 1 }}
       <nav class="academy-toc" aria-label="各課目錄">
-        <ul>
-          {{ range $lessons }}
-          <li><a href="#{{ replace .Params.date_text "/" "-" }}"><span class="academy-toc-when">{{ with partial "academy-session.html" . }}<span>{{ . }}</span>{{ end }}<span>{{ .Params.date_text }}</span></span>{{ with .Title }}<span class="academy-toc-title">{{ . }}</span>{{ end }}</a></li>
-          {{ end }}
-        </ul>
+        <details open>
+          <summary>各課目錄</summary>
+          <ul>
+            {{ range $lessons }}
+            <li><a href="#{{ replace .Params.date_text "/" "-" }}"><span class="academy-toc-when">{{ with partial "academy-session.html" . }}<span>{{ . }}</span>{{ end }}<span>{{ .Params.date_text }}</span></span>{{ with .Title }}<span class="academy-toc-title">{{ . }}</span>{{ end }}</a></li>
+            {{ end }}
+          </ul>
+        </details>
       </nav>
       {{ end }}
       <div class="academy-lessons">

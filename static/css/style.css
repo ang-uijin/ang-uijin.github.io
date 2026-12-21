@@ -1976,7 +1976,49 @@ body {
 /* 各課目錄。窄螢幕：一列，左右滑動，課再多也只佔一列的高度 */
 .content-section .academy-toc {
   margin-bottom: var(--spacing-xl);
-  overflow-x: auto;
+}
+
+/* 「各課目錄」：點了收起、打開；箭頭打開時朝下、收起時朝右 */
+.academy-toc summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  margin-bottom: 10px;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  letter-spacing: 1px;
+  color: var(--color-text-secondary);
+  transition: color var(--transition-fast);
+}
+
+.academy-toc summary::-webkit-details-marker {
+  display: none;
+}
+
+.academy-toc summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform var(--transition-fast);
+}
+
+.academy-toc details:not([open]) summary {
+  margin-bottom: 0;
+}
+
+.academy-toc details:not([open]) summary::after {
+  transform: rotate(-45deg);
+}
+
+.academy-toc summary:hover {
+  color: var(--color-accent-active);
 }
 
 .academy-lessons .sites-group:first-child {
@@ -1986,6 +2028,7 @@ body {
 .content-section .academy-toc ul {
   display: flex;
   gap: 10px;
+  overflow-x: auto;
   list-style: none;
   margin: 0;
   padding: 0 0 8px;
@@ -2039,6 +2082,24 @@ body {
 
   .academy-lessons {
     grid-area: 1 / 1;
+  }
+
+  /* 目錄收起來時右欄只剩「各課目錄」那一行，正文變寬 */
+  .academy-layout:has(.academy-toc details:not([open])) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .academy-toc summary {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    width: auto;
+    padding: 0 8px 8px 18px;
+    background: var(--color-bg-secondary);
+  }
+
+  .academy-toc details:not([open]) summary {
+    padding-bottom: 0;
   }
 
   .content-section .academy-toc {
