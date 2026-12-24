@@ -1,7 +1,7 @@
 {{- /*
-  治言齋學堂某一課是第幾回：把 content/academy/ 各課的上課日期（date_text）由舊到新排、去掉重複，
-  這一課的日期排第幾就是第幾回；同一天有兩筆也只算一回。_index.md 的 start 之前的日期不編號。
-  傳入一課的頁面，回傳「第五回」這樣的字串；沒有編號回傳空字串。
+  治言齋學堂某一課是第幾日課：把 content/academy/ 各課的上課日期（date_text）由舊到新排、去掉重複，
+  這一課的日期排第幾就是第幾日課；同一天有兩筆也只算一次。_index.md 的 start 之前的日期不編號。
+  傳入一課的頁面，回傳「第五日課」這樣的字串；沒有編號回傳空字串。
 */ -}}
 {{- $p := . -}}
 {{- $sec := site.GetPage "/academy" -}}
@@ -15,5 +15,5 @@
   {{- if eq $d $p.Params.date_text }}{{ $n = add $i 1 }}{{ end -}}
 {{- end -}}
 {{- $out := "" -}}
-{{- if $n }}{{ $out = printf "第%s回" (partial "zh-number.html" $n) }}{{ end -}}
+{{- if $n }}{{ $out = printf "第%s日課" (partial "zh-number.html" $n) }}{{ end -}}
 {{- return $out -}}
