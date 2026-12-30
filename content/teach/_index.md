@@ -1,7 +1,7 @@
 ---
 title: 課程講義
 date: 2025-01-01
-description: 洪惟仁教授的課程講義：15 門課程的教學大綱與講義教材，涵蓋比較音韻學、閩南語概論、閩南語教學、台灣羅馬字書寫法、民間文學概論等；推薦的相關網站已移到「相關連結」。
+description: 洪惟仁教授的課程講義：15門課程的教學大綱與講義教材，涵蓋比較音韻學、閩南語概論、閩南語教學、台灣羅馬字書寫法、民間文學概論等；推薦的相關網站已移到「相關連結」。
 ---
 
 <div class="course-container">
@@ -85,8 +85,8 @@ description: 洪惟仁教授的課程講義：15 門課程的教學大綱與講�
   <h4>補充講義</h4>
   <ul>
     <li><a href="/files/teach/minnan-intro/台灣鄉土語言源流及特色_洪惟仁.pdf" target="_blank">台灣鄉土語言源流及特色</a></li>
-    <li><a href="/files/teach/minnan-intro/台灣閩南語的詞彙特色簡介_連金發_8頁.pdf" target="_blank">台灣閩南語的詞彙特色簡介（連金發，8 頁版）</a></li>
-    <li><a href="/files/teach/minnan-intro/台灣閩南語的詞彙特色簡介_連金發_16頁.pdf" target="_blank">台灣閩南語的詞彙特色簡介（連金發，16 頁版）</a></li>
+    <li><a href="/files/teach/minnan-intro/台灣閩南語的詞彙特色簡介_連金發_8頁.pdf" target="_blank">台灣閩南語的詞彙特色簡介（連金發，8頁版）</a></li>
+    <li><a href="/files/teach/minnan-intro/台灣閩南語的詞彙特色簡介_連金發_16頁.pdf" target="_blank">台灣閩南語的詞彙特色簡介（連金發，16頁版）</a></li>
     <li><a href="/files/teach/minnan-intro/閩南語的語法特色_盧廣誠.pdf" target="_blank">閩南語的語法特色（盧廣誠）</a></li>
     <li><a href="/files/teach/minnan-intro/台灣閩南語的句法特色_盧廣誠.pdf" target="_blank">台灣閩南語的句法特色（盧廣誠）</a></li>
     <li><a href="/files/teach/minnan-intro/客語的詞彙特色_古國順.pdf" target="_blank">客語的詞彙特色（古國順）</a></li>
@@ -111,13 +111,13 @@ description: 洪惟仁教授的課程講義：15 門課程的教學大綱與講�
   <ul>
     <li><a href="/files/teach/taiwanese-pronunciation/台灣羅馬字書寫法.pdf" target="_blank">台灣羅馬字書寫法</a></li>
   </ul>
-  <h4>TLPA 音標</h4>
-  <p>TLPA（台灣語言音標方案）是台灣語文學會 1991–1992 年訂定的音標，1998 年教育部公告的「閩南語音標系統」以它為基礎；2006 年教育部另行公告臺灣閩南語羅馬字拼音方案（臺羅）。</p>
+  <h4>TLPA音標</h4>
+  <p>TLPA（台灣語言音標方案）是台灣語文學會1991–1992年訂定的音標，1998年教育部公告的「閩南語音標系統」以它為基礎；2006年教育部另行公告臺灣閩南語羅馬字拼音方案（臺羅）。</p>
   <ul>
     <li><a href="/files/teach/taiwanese-pronunciation/TLPA的特色_洪惟仁.pdf" target="_blank">TLPA的特色</a></li>
     <li><a href="/files/teach/taiwanese-pronunciation/臺灣語言音標方案的擬議和完成_董忠司.pdf" target="_blank">臺灣語言音標方案的擬議和完成（董忠司）</a></li>
-    <li><a href="/files/teach/taiwanese-pronunciation/TLPA台灣閩南語音標系統.pdf" target="_blank">TLPA 台灣閩南語音標系統（表）</a></li>
-    <li><a href="/files/teach/taiwanese-pronunciation/TLPA與教會羅馬字差異對照表.pdf" target="_blank">TLPA 與教會羅馬字差異對照表</a></li>
+    <li><a href="/files/teach/taiwanese-pronunciation/TLPA台灣閩南語音標系統.pdf" target="_blank">TLPA台灣閩南語音標系統（表）</a></li>
+    <li><a href="/files/teach/taiwanese-pronunciation/TLPA與教會羅馬字差異對照表.pdf" target="_blank">TLPA與教會羅馬字差異對照表</a></li>
     <li><a href="/files/teach/taiwanese-pronunciation/教育部公告閩南語音標系統1998.pdf" target="_blank">教育部公告「閩南語音標系統」（1998）</a></li>
   </ul>
 </div>

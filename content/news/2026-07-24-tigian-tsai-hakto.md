@@ -18,6 +18,6 @@ link: "https://www.facebook.com/uijin.ang/posts/pfbid0LhVUvoBpaFENL6d45EnX4mmJrt
 3. 互相討論；
 4. 先生總結。
 
-課後會分配作業總結學習心得。上課以現場、線頂同時進行。全世界攏會凍蹛線頂上課，因為空間的限制，干焦 6 个人會當來治言齋現場，輪流登記參加。
+課後會分配作業總結學習心得。上課以現場、線頂同時進行。全世界攏會凍蹛線頂上課，因為空間的限制，干焦6个人會當來治言齋現場，輪流登記參加。
 
 五、報名方式：線頂填（thiân）牛哥（Google）表單，網址：<https://forms.gle/jucvX63HhGmYLc7t7>

@@ -56,6 +56,7 @@
 
 html {
   scroll-behavior: smooth;
+  text-autospace: normal;   /* 漢字與英數字之間的空隙由瀏覽器補，文字裡不打空格 */
 }
 
 @font-face{

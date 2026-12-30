@@ -1,12 +1,12 @@
 ---
 title: 臺語學開講：Podcast「這馬講台語」阿土伯開講
 date: 2026-10-16
-description: 洪惟仁主講的台語 Podcast「這馬講台語」，2024 年 9 月至 11 月共 12 集：台語的名稱、台灣的語言競爭與語言政策、台灣話的形成、漳泉濫、多元腔調、歷來的字典、台語的書寫，以及 AI 時代的台語。
+description: 洪惟仁主講的台語Podcast「這馬講台語」，2024年9月至11月共12集：台語的名稱、台灣的語言競爭與語言政策、台灣話的形成、漳泉濫、多元腔調、歷來的字典、台語的書寫，以及AI時代的台語。
 ---
 
-<p>「這馬講台語」是 TaiwanSchool 台灣國民學校製作的台語 Podcast，節目裡的「阿土伯」就是洪惟仁。2024 年 9 月至 11 月每週一集，共 12 集，從台語的名稱、台灣的語言競爭與語言政策，講到台灣話的形成、漳泉濫、多元腔調、歷來的字典、台語的書寫，以及 AI 時代的台語。</p>
+<p>「這馬講台語」是TaiwanSchool台灣國民學校製作的台語Podcast，節目裡的「阿土伯」就是洪惟仁。2024年9月至11月每週一集，共12集，從台語的名稱、台灣的語言競爭與語言政策，講到台灣話的形成、漳泉濫、多元腔調、歷來的字典、台語的書寫，以及AI時代的台語。</p>
 
-<p>各集標題連到 SoundOn 收聽；每集也有 YouTube 版，附台語字幕。整個節目：<a href="https://player.soundon.fm/p/f9139f6b-5a89-4c1f-9af4-470fc339a734" target="_blank" rel="noopener">SoundOn</a>、<a href="https://podcasts.apple.com/tw/podcast/id1766810768" target="_blank" rel="noopener">Apple Podcasts</a>、<a href="https://www.youtube.com/@%E9%80%99%E9%A6%AC%E8%AC%9B%E5%8F%B0%E8%AA%9E-m3u" target="_blank" rel="noopener">YouTube 頻道</a>，Spotify 搜尋「這馬講台語」也找得到；製作單位的節目頁在 <a href="https://taiwanschool.org/podcast" target="_blank" rel="noopener">TaiwanSchool</a>。</p>
+<p>各集標題連到SoundOn收聽；每集也有YouTube版，附台語字幕。整個節目：<a href="https://player.soundon.fm/p/f9139f6b-5a89-4c1f-9af4-470fc339a734" target="_blank" rel="noopener">SoundOn</a>、<a href="https://podcasts.apple.com/tw/podcast/id1766810768" target="_blank" rel="noopener">Apple Podcasts</a>、<a href="https://www.youtube.com/@%E9%80%99%E9%A6%AC%E8%AC%9B%E5%8F%B0%E8%AA%9E-m3u" target="_blank" rel="noopener">YouTube頻道</a>，Spotify搜尋「這馬講台語」也找得到；製作單位的節目頁在 <a href="https://taiwanschool.org/podcast" target="_blank" rel="noopener">TaiwanSchool</a>。</p>
 
 <h2>各集</h2>
 
@@ -37,5 +37,5 @@ description: 洪惟仁主講的台語 Podcast「這馬講台語」，2024 年 9 
     <div style="margin:4px 0 6px;font-size:15px;line-height:1.8;color:var(--color-text-secondary)">我們已進入AI的時代，而台語必須把握這個時機，確實搭上這一列高速的列車，成為符合時代所需的文化工具。台語AI化與方言地圖GIS是本集挑選的重點議題，請聽AI時代的台語新面貌。</div></li>
 </ul>
 
-<p style="font-size:15px;color:var(--color-text-muted)">各集簡介引自 TaiwanSchool 的節目頁。</p>
+<p style="font-size:15px;color:var(--color-text-muted)">各集簡介引自TaiwanSchool的節目頁。</p>
 
